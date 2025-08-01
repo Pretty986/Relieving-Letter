@@ -1,0 +1,153 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns="sap.m"
+    displayBlock="true"
+    controllerName="project1.controller.View1">
+
+    <Page id="_IDGenPage" class="pageBackground" showHeader="false">
+
+        <!-- Toolbar -->
+        <Toolbar id="_IDGenToolbar" height="3rem" class="stickyToolbar blueToolbar">
+            <Image id="_IDGenImage" src="./images/LTIMindtree.png" class="logo" width="130px" height="90%" press="onBackToApplication"/>
+            <ToolbarSpacer id="_IDGenToolbarSpacer" />
+            <VBox id="_IDGenVBox" class="titleVBox">
+                <HBox id="_IDGenHBox" alignItems="Center" justifyContent="Start" width="100%">
+                    <Title id="_IDGenTitle" text="Automation Of Relieving Letter" titleStyle="H4" class="title"/>
+                </HBox>
+            </VBox>
+            <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+            <Button id="_IDGenButton" text="Logout" icon="sap-icon://log" tooltip="Logout" press="onCloseDialog" type="Transparent" class="logoutButton"/>
+        </Toolbar>
+
+        <!-- User Info -->
+        <VBox id="_IDGenVBox1">
+            <ToolbarSpacer id="_IDGenToolbarSpacer2" />
+            <Text id="_IDGenText1" class="userTitle" text="{Roles>/UserInfo/Name}" />
+        </VBox>
+
+        <!-- Search and Filter Bar -->
+        <HBox id="_IDGenHBox1" justifyContent="Center">
+            <VBox id="_IDGenVBox2" width="95%">
+                <Bar id="_IDGenBar">
+                    <contentLeft>
+                        <Title id="_IDGenTitle1" text="Relieving Letters" titleStyle="H5" class="sectionTitle" />
+                    </contentLeft>
+                    <contentRight>
+                        <HBox id="_IDGenHBox2" class="titleheaderright">
+                            <SearchField id="searchField12" search="onFilterTable" placeholder="Search" width="300px" liveChange="onFilterTable" />
+                            <ComboBox id="comboBox12" width="200px" placeholder="Select Option" selectionChange="onComboBoxChange" selectedKey="Submitted">
+                                <items>
+                                    <core:Item id="_IDGenItem" key="" text="All" />
+                                    <core:Item id="_IDGenItem1" key="PSNumber" text="PSNumber" />
+                                    <core:Item id="_IDGenItem2" key="SeparationDate" text="SeparationDate" />
+                                    <core:Item id="_IDGenItem3" key="LetterType" text="LetterType" />
+                                    <core:Item id="_IDGenItem4" key="LetterTriggerStatus" text="LetterTriggerStatus" />
+                                </items>
+                            </ComboBox>
+                            <Button id="_IDGenButton1" text="Refresh" icon="sap-icon://refresh" press="onRefresh" />
+                        </HBox>
+                    </contentRight>
+                </Bar>
+            </VBox>
+        </HBox>
+
+        <!-- Table Section -->
+        <HBox id="_IDGenHBox3" justifyContent="Center">
+            <VBox id="_IDGenVBox3" width="95%">
+                <table:Table
+                    id="psLetterTable"
+                    rows="{/PaginatedRelievingletter}"
+                    visibleRowCount="8"
+                    columnHeaderVisible="true"
+                    enableColumnReordering="true"
+                    selectionMode="MultiToggle"
+                    class="sapUiResponsiveContentPadding noScrollTable"
+                    width="100%"
+                >
+                    <!-- Columns -->
+                    <table:Column id="_IDGenColumn" >
+                        <table:label><Label id="_IDGenLabel" text="PSNumber" /></table:label>
+                        <table:template><Text id="_IDGenText2" text="{PSNumber}"  /></table:template>
+                    </table:Column>
+                    <table:Column id="_IDGenColumn1" >
+                        <table:label><Label id="_IDGenLabel1" text="Name" /></table:label>
+                        <table:template><Text id="_IDGenText3" text="{Name}" /></table:template>
+                    </table:Column>
+                    <table:Column id="_IDGenColumn2" >
+                        <table:label><Label id="_IDGenLabel2" text="SeparationDate" /></table:label>
+                        <table:template><Text id="_IDGenText4" text="{SeparationDate}" /></table:template>
+                    </table:Column>
+                    <table:Column id="_IDGenColumn3" >
+                        <table:label><Label id="_IDGenLabel3" text="PersonalEmailID" /></table:label>
+                        <table:template><Text id="_IDGenText5" text="{PersonalEmailID}" /></table:template>
+                    </table:Column>
+                    <table:Column id="_IDGenColumn4" >
+                        <table:label><Label id="_IDGenLabel4" text="RLType" /></table:label>
+                        <table:template><Text id="_IDGenText6" text="{RLType}" /></table:template>
+                    </table:Column>
+                    <table:Column id="_IDGenColumn5" >
+                        <table:label><Label id="_IDGenLabel5" text="LetterGeneration" /></table:label>
+                        <table:template><Text id="_IDGenText7" text="{LetterGeneration}" /></table:template>
+                    </table:Column>
+                    <table:Column id="_IDGenColumn6" >
+                        <table:label><Label id="_IDGenLabel6" text="Letterview" /></table:label>
+                        <table:template><Text id="_IDGenText8" text="{Letterview}" /></table:template>
+                    </table:Column>
+                    <table:Column id="_IDGenColumn7" >
+                        <table:label><Label id="_IDGenLabel7" text="LetterTrigger" /></table:label>
+                        <table:template><Text id="_IDGenText9" text="{LetterTrigger}" /></table:template>
+                    </table:Column>
+                    <table:Column id="_IDGenColumn8" autoResizable="true">
+                        <table:label><Label id="_IDGenLabel8" text="DMSTrigger" /></table:label>
+                        <table:template><Text id="_IDGenText10" text="{DMSTrigger}"  /></table:template>
+                    </table:Column>
+                </table:Table>
+
+                <!-- Dynamic Pagination Bar + Record Count (digit in brackets) -->
+                <HBox id="paginationBar" alignItems="Center" justifyContent="Center" class="paginationBar" marginTop="1rem">
+                    <Button id="prevPageBtn" text="&#60;" press="onPrevPage" enabled="{/PrevEnabled}" type="Default"/>
+                    <HBox id="_IDGenHBox6" items="{/PageNumbers}" marginLeft="0.5rem" marginRight="0.5rem">
+                        <items>
+                            <Button id="_IDGenButton2"
+                                text="{page}"
+                                press=".onPageSelect"
+                                type="{= ${/CurrentPage} === ${page} ? 'Emphasized' : 'Default' }"
+                                width="2rem"
+                            />
+                        </items>
+                    </HBox>
+                    <Button id="nextPageBtn" text="&#62;" press="onNextPage" enabled="{/NextEnabled}" type="Default"/>
+                    <!-- Only the digit in brackets shown at the end -->
+                    <Text id="recordCountText" text="{= '[' + ${/CurrentPageRecords} + ']'}" class="recordCountDigit" marginLeft="1rem"/>
+                </HBox>
+            </VBox>
+        </HBox>
+
+        <!-- Footer -->
+        <footer>
+            <Bar id="_IDGenBar1">
+                <contentLeft>
+                    <Image id="_IDGenImage1" src="./images/LTIMindtree.png" width="100px" />
+                </contentLeft>
+                <contentMiddle>
+                    <HBox id="_IDGenHBox4" justifyContent="Center" alignItems="Center" width="100%">
+                        <Text id="_IDGenText11" text="Trigger Relieving Letter to Employees :-" class="footerText" />
+                        <Button
+                            id="triggerButton"
+                            text="Trigger"
+                            icon="sap-icon://action"
+                            type="Emphasized"
+                            press="onTriggerPress"
+                            tooltip="Trigger selected actions"
+                            class="triggerButton" />
+                    </HBox>
+                </contentMiddle>
+                <contentRight>
+                    <Text id="_IDGenText12" text="@LTIMindtree" class="footerBranding" />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

@@ -1,0 +1,97 @@
+/* Blue Toolbar */
+.blueToolbar {
+    background: #034694 !important;
+    color: #fff !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+.logo {
+    margin-left: 20px !important;
+}
+.test {
+    height: 5rem;
+    background-color: #034694;
+}
+/* Make all text and icons inside the toolbar white */
+.blueToolbar .sapMTitle,
+.blueToolbar .sapMText,
+.blueToolbar .logo,
+.blueToolbar .sapMImg,
+.blueToolbar .sapMBtnInner,
+.blueToolbar .sapMBtnIcon,
+.blueToolbar .sapMBtnContent {
+    color: #fff !important;
+    fill: #fff !important;
+}
+/* Invert logo if needed */
+.blueToolbar .logo {
+    filter: brightness(0) invert(1);
+}
+.blueToolbar .sapMToolbarContent {
+    align-items: center;
+}
+.logoutButton {
+    margin-left: auto !important;
+}
+.logoutButton .sapMBtnIcon {
+    order: 1;
+    margin-left: 0.3rem;
+}
+
+/* Page Background */
+.pageBackground {
+    background: linear-gradient(135deg, #87ceeb 0%, #f5f5b5 100%);
+    padding: 1rem;
+    min-height: 100vh;
+}
+
+/* Relieving Letter text styling */
+.RelievingLetter {
+    color: #f41c1c;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-left: 0;
+    margin-right: 2rem;
+    letter-spacing: 0.5px;
+    text-align: left;
+    display: block;
+}
+.ComboBoxChange{
+    margin-left: 10px;
+}
+.refresh{
+    margin-left: 10px;
+}
+.footerBranding{
+    color: hsl(0, 3%, 12%);
+    font-weight: bold;
+    font-style: italic;
+}
+.footerText{
+    color: hsl(0, 3%, 12%);
+    font-weight: bold;
+}
+.triggerButton{
+    margin-left: 1rem;
+}
+
+/* Prevent horizontal scrollbar, and force table layout */
+.noScrollTable .sapUiTableCnt {
+    table-layout: fixed !important;
+    width: 100% !important;
+}
+.noScrollTable .sapUiTableCell {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+/* Optionally hide the horizontal scrollbar */
+.noScrollTable .sapUiTableHSb {
+    display: none !important;
+}
+.paginationBar {
+    margin-top: 1rem;
+    gap: 8px;
+    margin-bottom: 10px; /* <-- This adds space below pagination */
+}

@@ -1,0 +1,9 @@
+PSNumber,Name,SeparationDate,PersonalEmailID,RLType,LetterGeneration,Letterview,LetterTrigger,DMSTrigger
+100001,John Doe,2024-06-30,john.doe@example.com,Full,Generated,Viewed,Triggered,Sent
+100002,Jane Smith,2024-05-20,jane.smith@example.com,Partial,Pending,Not Viewed,Pending,Not Sent
+100003,Robert Brown,2024-07-01,robert.brown@example.com,Full,Generated,Viewed,Triggered,Sent
+100004,Emily White,2024-04-15,emily.white@example.com,Partial,Failed,Not Viewed,Error,Error
+100005,Michael Green,2024-08-10,michael.green@example.com,Full,Generated,Viewed,Triggered,Sent
+100006,Sophia Black,2024-03-30,sophia.black@example.com,Partial,Pending,Not Viewed,Pending,Not Sent
+100007,David Lee,2024-02-25,david.lee@example.com,Full,Generated,Viewed,Triggered,Sent
+100008,Linda Kim,2024-06-12,linda.kim@example.com,Partial,Failed,Not Viewed,Error,Error
